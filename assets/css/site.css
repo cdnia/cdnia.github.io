@@ -414,6 +414,13 @@ nav a {
 .bar-item:nth-child(3) .bar-fill {
   background: linear-gradient(90deg, #a66c45, #eac78b);
 }
+.chart-scale-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
 .preview-foot {
   margin-top: 15px;
   padding-top: 12px;

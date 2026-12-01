@@ -25,6 +25,17 @@ const synthetic = {
     label: "soutien collectif",
   },
 };
+// Une seule échelle, arrondie à la centaine supérieure, pour toutes les activités.
+const chartScaleMax =
+  Math.ceil(
+    Math.max(
+      ...Object.values(synthetic).flatMap((activity) =>
+        Object.values(activity.zones),
+      ),
+    ) / 100,
+  ) * 100;
+document.getElementById("chart-scale-note").textContent =
+  `Échelle commune de 0 à ${chartScaleMax} participations pour tous les filtres.`;
 const filters = document.querySelectorAll(".activity-filter");
 for (const button of filters) {
   button.addEventListener("click", () => {
@@ -40,12 +51,11 @@ for (const button of filters) {
     );
     document.getElementById("group-count").textContent =
       selected.groups + " groupes";
-    const max = Math.max(...Object.values(selected.zones));
     for (const code of ["A", "B", "C"]) {
       const value = selected.zones[code];
       document.getElementById("zone-" + code).textContent = String(value);
       document.querySelector('[data-zone="' + code + '"]').style.width =
-        ((100 * value) / max).toFixed(2) + "%";
+        ((100 * value) / chartScaleMax).toFixed(2) + "%";
     }
     document
       .getElementById("zone-chart")
