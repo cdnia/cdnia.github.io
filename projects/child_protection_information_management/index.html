@@ -208,10 +208,117 @@
 
         <div class="divider" role="presentation"></div>
 
+        <section id="business-rules" aria-labelledby="business-rules-title">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">03 / Règles métier</div>
+              <h2 id="business-rules-title">
+                La dernière révision<br />approuvée compte.
+              </h2>
+            </div>
+            <p>
+              Exemple tiré des fichiers synthétiques de mars 2025 : le rapport
+              RPT_002 possède deux révisions, mais une seule contribue à la
+              consolidation.
+            </p>
+          </div>
+          <div class="featured">
+            <div class="feature-visual">
+              <div
+                class="schematic"
+                role="group"
+                aria-label="Sélection des révisions du rapport fictif RPT_002"
+              >
+                <div class="pipeline-header">RPT_002 · ZONE B · MARS 2025</div>
+                <div class="pipeline-node">
+                  <span>SUB_003 · Révision 1</span><span>APPROVED</span>
+                </div>
+                <p class="chart-caption">
+                  Approuvée : 225 participations, 9 séances.
+                </p>
+                <div class="pipeline-node">
+                  <span>SUB_004 · Révision 2</span><span>RECEIVED</span>
+                </div>
+                <p class="chart-caption">
+                  Reçue, non approuvée : 255 participations, 10 séances.
+                </p>
+                <div class="pipeline-arrow" aria-hidden="true">↓</div>
+                <div class="pipeline-node result">
+                  <span>SUB_003 retenue</span><span>225 participations</span>
+                </div>
+                <p class="chart-caption">
+                  Résultat : 225 participations et 9 séances. SUB_004 reste
+                  exclue du calcul, sans être effacée des fichiers sources.
+                </p>
+              </div>
+            </div>
+            <div class="feature-content">
+              <span class="tiny-label">Décision de consolidation</span>
+              <h3>Une seule version approuvée par rapport</h3>
+              <p>
+                Après validation du lot, le programme compare les numéros des
+                révisions approuvées. Pour RPT_002, SUB_003 reste retenue, même
+                si SUB_004 est plus récente. Additionner les deux versions
+                donnerait à tort 480 participations et 19 séances.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Traçabilité des révisions</span>
+                <span class="tag">Sélection numérique</span>
+                <span class="tag">Non-double comptage des versions</span>
+              </div>
+              <a
+                class="feature-link"
+                href="https://github.com/cdnia/child_protection_information_management/blob/master/tests/test_selection.py"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Examiner les tests de sélection →
+              </a>
+            </div>
+          </div>
+          <div class="expertise">
+            <article class="expertise-card">
+              <span class="expertise-number">01 / Validation</span>
+              <h3>Lot invalide ou incomplet</h3>
+              <p>
+                Si une étape échoue ou reste incomplète, la consolidation est
+                refusée.
+              </p>
+            </article>
+            <article class="expertise-card">
+              <span class="expertise-number">02 / Approbation</span>
+              <h3>Deux versions approuvées</h3>
+              <p>
+                Pour RPT_001, SUB_002 (révision 2) remplace SUB_001 (révision 1)
+                dans le calcul. Les deux versions restent traçables.
+              </p>
+            </article>
+            <article class="expertise-card">
+              <span class="expertise-number">03 / Absence</span>
+              <h3>Aucune version approuvée</h3>
+              <p>
+                Le rapport ne contribue pas au résultat. Cela ne signifie pas
+                que son activité est nulle.
+              </p>
+            </article>
+            <article class="expertise-card">
+              <span class="expertise-number">04 / Limite</span>
+              <h3>Chevauchements entre partenaires</h3>
+              <p>
+                La sélection évite de cumuler les révisions d'un même rapport.
+                Elle ne détecte pas les activités déclarées en double par des
+                partenaires différents.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <div class="divider" role="presentation"></div>
+
         <section id="proof" aria-labelledby="proof-title">
           <div class="section-head">
             <div>
-              <div class="eyebrow">03 / Preuves et limites</div>
+              <div class="eyebrow">04 / Preuves et limites</div>
               <h2 id="proof-title">
                 Vérifier les résultats.<br />Reconnaître les limites.
               </h2>
