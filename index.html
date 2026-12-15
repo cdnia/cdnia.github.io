@@ -10,6 +10,7 @@
     />
     <title>CDNIA — Logiciels, données et systèmes</title>
     <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/cpim-data.css" />
   </head>
   <body>
     <a class="skip-link" href="#content">Passer au contenu</a>
@@ -69,29 +70,28 @@
           </div>
         </div>
         <div>
-          <div class="preview-shell" aria-labelledby="preview-title">
+          <div class="preview-shell" role="group" aria-labelledby="preview-title">
             <div class="preview-head">
               <div>
                 <small>APERÇU INTERACTIF · MARS 2025</small
                 ><strong id="preview-title">Rapports & indicateurs</strong>
               </div>
-              <span class="status"
-                ><span class="status-dot" aria-hidden="true"></span> Lot
-                validé</span
-              >
+              <span class="chart-caption" id="cpim-status" role="status">
+                Données non chargées
+              </span>
             </div>
             <div class="metrics">
               <div class="metric">
                 <span class="metric-label">Participations</span
                 ><strong class="metric-value" id="participation-total"
-                  >652</strong
+                  >—</strong
                 ><span class="metric-desc"
                   >Occurrences, pas personnes uniques</span
                 >
               </div>
               <div class="metric">
                 <span class="metric-label">Séances réalisées</span
-                ><strong class="metric-value" id="sessions-total">28</strong
+                ><strong class="metric-value" id="sessions-total">—</strong
                 ><span class="metric-desc">Données de démonstration</span>
               </div>
             </div>
@@ -109,7 +109,8 @@
                   type="button"
                   class="activity-filter"
                   data-filter="all"
-                  aria-pressed="true"
+                  aria-pressed="false"
+                  disabled
                 >
                   Toutes
                 </button>
@@ -118,6 +119,7 @@
                   class="activity-filter"
                   data-filter="awareness"
                   aria-pressed="false"
+                  disabled
                 >
                   Sensibilisation
                 </button>
@@ -126,6 +128,7 @@
                   class="activity-filter"
                   data-filter="psychosocial"
                   aria-pressed="false"
+                  disabled
                 >
                   Soutien collectif
                 </button>
@@ -133,7 +136,7 @@
               <div
                 class="bar-list"
                 role="img"
-                aria-label="Zone A 295, zone B 225, zone C 132 participations"
+                aria-label="Participations par zone : données non chargées"
                 aria-describedby="chart-scale-note"
                 id="zone-chart"
               >
@@ -143,10 +146,9 @@
                     <span
                       class="bar-fill"
                       data-zone="A"
-                      style="width: 98.33%"
                     ></span>
                   </div>
-                  <span class="value" id="zone-A">295</span>
+                  <span class="value" id="zone-A">—</span>
                 </div>
                 <div class="bar-item">
                   <span class="label">Zone B</span>
@@ -154,10 +156,9 @@
                     <span
                       class="bar-fill"
                       data-zone="B"
-                      style="width: 75%"
                     ></span>
                   </div>
-                  <span class="value" id="zone-B">225</span>
+                  <span class="value" id="zone-B">—</span>
                 </div>
                 <div class="bar-item">
                   <span class="label">Zone C</span>
@@ -165,25 +166,38 @@
                     <span
                       class="bar-fill"
                       data-zone="C"
-                      style="width: 44%"
                     ></span>
                   </div>
-                  <span class="value" id="zone-C">132</span>
+                  <span class="value" id="zone-C">—</span>
                 </div>
               </div>
               <p class="chart-scale-note" id="chart-scale-note">
-                Échelle commune de 0 à 300 participations pour tous les filtres.
+                Échelle indisponible avant le chargement des données.
               </p>
               <div class="preview-foot">
                 <span
                   >Résultats consolidés :
-                  <strong id="group-count">12 groupes</strong></span
-                ><span>CSV · UTF-8</span>
+                  <strong id="group-count">—</strong></span
+                ><span>CSV → JSON</span>
               </div>
             </div>
+            <p class="chart-caption cpim-message" id="cpim-message">
+              JavaScript et une consultation via HTTP sont nécessaires.
+            </p>
+            <details class="cpim-provenance" id="cpim-provenance" hidden>
+              <summary>Provenance des données</summary>
+              <p>
+                <a id="cpim-source-commit" target="_blank" rel="noopener noreferrer">
+                  Version du moteur Python
+                </a>
+                · <a href="assets/data/cpim_demo.json">Fichier JSON</a>
+              </p>
+              <p>SHA-256 du CSV : <code id="cpim-source-hash"></code></p>
+              <p>Provenance déclarée dans le JSON, sans signature cryptographique.</p>
+            </details>
           </div>
           <p class="visual-disclaimer">
-            Aperçu conceptuel interactif. Données synthétiques, sans
+            Aperçu des données consolidées. Données synthétiques, sans
             observations réelles d'enfants.
           </p>
           <span
@@ -231,7 +245,7 @@
                 <div class="pipeline-arrow" aria-hidden="true">↓</div>
                 <div class="pipeline-node result">
                   <span>04 · Consolidation & export</span
-                  ><span>12 groupes</span>
+                  ><span id="cpim-feature-groups">—</span>
                 </div>
               </div>
             </div>
@@ -245,8 +259,8 @@
               <p>
                 Un prototype de gestion de l'information : données synthétiques,
                 contrôle qualité, sélection de révisions approuvées et résultats
-                consolidés. Les visualisations présentées ici constituent une
-                maquette de la future vitrine.
+                consolidés. Les indicateurs interactifs sont calculés à partir
+                du JSON généré par le moteur Python et son convertisseur.
               </p>
               <div class="tag-list">
                 <span class="tag">Python 3.13</span
@@ -430,6 +444,6 @@
         >
       </div>
     </footer>
-    <script src="assets/js/site.js"></script>
+    <script type="module" src="assets/js/site.js"></script>
   </body>
 </html>

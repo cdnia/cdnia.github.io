@@ -10,6 +10,7 @@
     />
     <title>Child Protection Information Management — CDNIA</title>
     <link rel="stylesheet" href="../../assets/css/site.css" />
+    <link rel="stylesheet" href="../../assets/css/cpim-data.css" />
   </head>
   <body>
     <a class="skip-link" href="#content">Passer au contenu</a>
@@ -67,23 +68,25 @@
               <small>SCÉNARIO FICTIF · MARS 2025</small>
               <strong id="demo-title">Résultats de démonstration</strong>
             </div>
-            <span class="status">Démo fictive</span>
+            <span class="chart-caption" id="cpim-status" role="status">
+              Données non chargées
+            </span>
           </div>
           <div class="metrics">
             <div class="metric">
               <span class="metric-label">Participations</span>
-              <strong class="metric-value">652</strong>
+              <strong class="metric-value" id="participation-total">—</strong>
               <span class="metric-desc">Pas des personnes distinctes</span>
             </div>
             <div class="metric">
               <span class="metric-label">Séances réalisées</span>
-              <strong class="metric-value">28</strong>
+              <strong class="metric-value" id="sessions-total">—</strong>
               <span class="metric-desc">Dans le jeu de données fictif</span>
             </div>
           </div>
           <div class="chart-panel">
             <div class="chart-panel-head">
-              <strong>12 groupes consolidés</strong>
+              <strong id="group-count">—</strong>
               <span>2025-03</span>
             </div>
             <p class="chart-caption">
@@ -92,6 +95,20 @@
               réels.
             </p>
           </div>
+          <p class="chart-caption cpim-message" id="cpim-message">
+            JavaScript et une consultation via HTTP sont nécessaires.
+          </p>
+          <details class="cpim-provenance" id="cpim-provenance" hidden>
+            <summary>Provenance des données</summary>
+            <p>
+              <a id="cpim-source-commit" target="_blank" rel="noopener noreferrer">
+                Version du moteur Python
+              </a>
+              · <a href="../../assets/data/cpim_demo.json">Fichier JSON</a>
+            </p>
+            <p>SHA-256 du CSV : <code id="cpim-source-hash"></code></p>
+            <p>Provenance déclarée dans le JSON, sans signature cryptographique.</p>
+          </details>
           <p class="visual-disclaimer">
             Aucun dossier individuel ni aucune donnée personnelle réelle.
           </p>
@@ -217,7 +234,7 @@
               </h2>
             </div>
             <p>
-              Exemple tiré des fichiers synthétiques de mars 2025 : le rapport
+              Exemple de référence tiré des fichiers synthétiques de mars 2025 : le rapport
               RPT_002 possède deux révisions, mais une seule contribue à la
               consolidation.
             </p>
@@ -375,5 +392,6 @@
         <a href="../../index.html#projects">Retour au portfolio ↑</a>
       </div>
     </footer>
+    <script type="module" src="../../assets/js/site.js"></script>
   </body>
 </html>

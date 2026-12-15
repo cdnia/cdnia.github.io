@@ -1,7 +1,7 @@
 # Contrat de données — Child Protection Information Management
 
 **Version du contrat :** 1.  
-**État :** générateur implémenté ; chargement JSON par le site non implémenté.
+**État :** générateur et chargement JSON implémentés.
 
 ## 1. Objectif et périmètre
 
@@ -33,7 +33,7 @@ Le CSV consolidé est le résultat de référence du moteur Python. Le JSON est 
 artefact dérivé destiné au navigateur. Il ne remplace ni les fichiers sources,
 ni la validation Python, ni les règles d'approbation des soumissions.
 
-Emplacement prévu dans `cdnia.github.io` : `assets/data/cpim_demo.json`.
+Emplacement dans `cdnia.github.io` : `assets/data/cpim_demo.json`.
 Cet artefact est produit par `scripts/generate_cpim_demo.py`.
 
 ## 3. Structure JSON
@@ -236,12 +236,12 @@ invalide plutôt que de produire des résultats partiels ou de corriger des vale
 silencieusement. La validation du CSV par le générateur ne remplace pas le
 pipeline Python en amont.
 
-Le navigateur devra vérifier le succès de la réponse HTTP, la validité du JSON
+Le navigateur vérifie le succès de la réponse HTTP, la validité du JSON
 et le respect du contrat v1 avant d'afficher les résultats calculés.
-En cas d'erreur, il devra présenter un message explicite et empêcher l'utilisation
-des filtres sur des données invalides. Aucun ancien total statique ne devra être
-présenté comme un résultat fraîchement chargé ; aucune absence ne devra être
-transformée en zéro. La provenance affichée restera une déclaration issue de
+En cas d'erreur, il présente un message explicite et empêche l'utilisation
+des filtres sur des données invalides. Aucun ancien total statique ne doit être
+présenté comme un résultat fraîchement chargé ; aucune absence ne doit être
+transformée en zéro. La provenance affichée reste une déclaration issue de
 l'artefact, pas une preuve cryptographique d'authenticité.
 
 Le JSON généré est déterministe : UTF-8 sans BOM, fins de ligne LF, lignes
@@ -274,13 +274,31 @@ constitue pas une signature cryptographique.
 
 ### Consultation locale
 
-Pour la consultation locale de la future version avec chargement JSON par
+Pour la consultation locale avec chargement JSON par
 `fetch()`, un serveur HTTP doit servir la racine de `cdnia.github.io`.
 Le protocole `file://` n'est pas retenu pour ce mode de consultation.
 Par défaut, le serveur doit écouter uniquement sur une interface de boucle
 locale, par exemple `127.0.0.1`, sans exposition au réseau local.
 
-La version actuelle du portfolio utilise encore des valeurs statiques.
+Depuis la racine du portfolio, démarrer un serveur local :
+
+```sh
+python3.13 -m http.server 8000 --bind 127.0.0.1
+```
+
+Ouvrir `http://127.0.0.1:8000/` dans le navigateur. Les résultats numériques
+de la page d’accueil et du résumé de l’étude de cas sont calculés à partir
+du JSON chargé. Les exemples de règles métier restent des illustrations
+fixes du scénario de référence. En cas de chargement impossible ou invalide,
+les compteurs restent indisponibles et les filtres sont désactivés.
+
+Les tests du calcul et du contrat côté navigateur utilisent le module
+`node:test`, sans dépendance externe (Node.js 22.16 ou ultérieur) :
+
+```sh
+node --test tests/test_cpim_data.mjs
+```
+
 GitHub Pages reste volontairement non publié. Le site ne traite aucune donnée
 réelle et n'effectue pas de consolidation Python en temps réel.
 

@@ -1,0 +1,38 @@
+/* États de chargement et provenance des résultats consolidés. */
+.cpim-message {
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+.activity-filter:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cpim-provenance {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cpim-provenance[hidden] {
+  display: none;
+}
+
+.cpim-provenance summary {
+  cursor: pointer;
+  color: var(--mint);
+}
+
+.cpim-provenance a {
+  text-decoration: underline;
+}
+
+.metric-value,
+.bar-item .value,
+#group-count,
+#chart-scale-note {
+  overflow-wrap: anywhere;
+}
