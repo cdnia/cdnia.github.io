@@ -1,7 +1,7 @@
 # Contrat de données — Child Protection Information Management
 
 **Version du contrat :** 1.  
-**État :** spécification ; générateur et chargement JSON non implémentés.
+**État :** générateur implémenté ; chargement JSON par le site non implémenté.
 
 ## 1. Objectif et périmètre
 
@@ -34,7 +34,7 @@ artefact dérivé destiné au navigateur. Il ne remplace ni les fichiers sources
 ni la validation Python, ni les règles d'approbation des soumissions.
 
 Emplacement prévu dans `cdnia.github.io` : `assets/data/cpim_demo.json`.
-Cet artefact n'est pas encore disponible dans le dépôt.
+Cet artefact est produit par `scripts/generate_cpim_demo.py`.
 
 ## 3. Structure JSON
 
@@ -56,9 +56,10 @@ L'objet `source` comporte exactement trois propriétés obligatoires :
 | `csv_sha256` | chaîne | SHA-256 des octets exacts de l'export CSV : 64 caractères hexadécimaux minuscules |
 
 Le commit doit correspondre à l'état réellement utilisé pour produire le CSV.
-Le mécanisme de génération devra vérifier la provenance du dépôt et sa propreté
-avant d'associer un commit à un export ; une empreinte ou un identifiant déclaré
-ne prouve pas à lui seul l'origine du fichier.
+Le générateur vérifie l'origine Git, le commit de référence et la propreté du
+dépôt avant et après l'export. Il exécute le moteur depuis une archive Git
+temporaire des sources et des données de ce commit. Une empreinte ou un
+identifiant déclaré ne prouve pas à lui seul l'origine du fichier.
 
 Chaque objet de `rows` conserve exactement les cinq colonnes du CSV :
 
@@ -87,8 +88,8 @@ dans la plage des entiers sûrs de JavaScript (jusqu'à 9 007 199 254 740 991).
 
 Exemple de référence établi à partir de l'export CSV du 5 décembre 2026,
 associé au commit Python indiqué dans `source`. Le champ `csv_sha256` contient
-l'empreinte SHA-256 de cet export. L'exemple décrit la sortie attendue du
-générateur, qui n'est pas encore implémenté.
+l'empreinte SHA-256 de cet export. L'exemple décrit la sortie de référence
+attendue du générateur.
 
 ```json
 {
@@ -229,8 +230,8 @@ Ces valeurs constituent des attentes de test, pas des valeurs de remplacement
 
 ## 6. Exigences de validation et gestion des erreurs
 
-Le générateur devra contrôler les colonnes CSV, les clés, les types, la période,
-les codes, les doublons et la couverture du scénario. Il devra refuser un CSV
+Le générateur contrôle les colonnes CSV, les clés, les types, la période,
+les codes, les doublons et la couverture du scénario. Il refuse un CSV
 invalide plutôt que de produire des résultats partiels ou de corriger des valeurs
 silencieusement. La validation du CSV par le générateur ne remplace pas le
 pipeline Python en amont.
@@ -243,12 +244,35 @@ présenté comme un résultat fraîchement chargé ; aucune absence ne devra êt
 transformée en zéro. La provenance affichée restera une déclaration issue de
 l'artefact, pas une preuve cryptographique d'authenticité.
 
-Le JSON généré devra être déterministe : UTF-8 sans BOM, fins de ligne LF, lignes
+Le JSON généré est déterministe : UTF-8 sans BOM, fins de ligne LF, lignes
 triées par leur clé, ordre de propriétés stable, indentation de deux espaces et
 fin de fichier avec un saut de ligne. Aucun horodatage de génération variable
 n'est nécessaire pour v1. La date de reporting est conservée dans les lignes.
 
-## 7. Consultation locale et limites
+## 7. Génération, consultation locale et limites
+
+### Génération
+
+Prérequis : Git, Python 3.13 et une copie locale propre du dépôt Python au
+commit de référence, avec `origin` pointant vers le dépôt indiqué dans `source`.
+Depuis la racine du portfolio, exécuter (en adaptant le chemin) :
+
+```sh
+python3.13 -B -S -m unittest discover -s tests -v
+python3.13 -B -S scripts/generate_cpim_demo.py --python-repo /chemin/vers/child_protection_information_management
+```
+
+Le générateur utilise uniquement la bibliothèque standard Python et Git. Il
+ne télécharge pas de dépendances, ne modifie pas le dépôt source et ne dépend
+pas d'un ancien export. Les tests de conversion et d'intégration avec un dépôt
+fictif ne remplacent pas la génération avec le moteur de référence.
+
+Un fichier JSON existant identique est conservé. Un fichier différent n'est
+pas écrasé : son remplacement nécessite une décision explicite. La provenance
+repose sur le dépôt local de confiance et l'interpréteur utilisé ; elle ne
+constitue pas une signature cryptographique.
+
+### Consultation locale
 
 Pour la consultation locale de la future version avec chargement JSON par
 `fetch()`, un serveur HTTP doit servir la racine de `cdnia.github.io`.

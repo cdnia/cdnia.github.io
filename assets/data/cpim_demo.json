@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "data_kind": "synthetic",
+  "source": {
+    "repository": "https://github.com/cdnia/child_protection_information_management",
+    "commit": "73ef3373c8e0949d6e09c0c1e02688eb819ebb08",
+    "csv_sha256": "6e53899e0e08d1c4ca1952110b7cd05848f4bd2eef3122ec03b48ad8be801ea6"
+  },
+  "rows": [
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_A",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 220
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_A",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 8
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_A",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 75
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_A",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 5
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_B",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 180
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_B",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 6
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_B",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 45
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_B",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 3
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_C",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 100
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_C",
+      "activity_code": "ACT_COMMUNITY_AWARENESS",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 4
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_C",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_PARTICIPATIONS",
+      "total_value": 32
+    },
+    {
+      "reporting_period": "2025-03",
+      "area_code": "ZONE_C",
+      "activity_code": "ACT_GROUP_PSYCHOSOCIAL",
+      "indicator_code": "IND_SESSIONS_HELD",
+      "total_value": 2
+    }
+  ]
+}
