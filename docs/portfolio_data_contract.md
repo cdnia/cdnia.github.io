@@ -197,13 +197,13 @@ Les filtres sont des vues des mêmes lignes, et non des jeux de données sépar�
 | --- | --- |
 | Toutes | Toutes les lignes |
 | Sensibilisation | `activity_code == ACT_COMMUNITY_AWARENESS` |
-| Soutien collectif | `activity_code == ACT_GROUP_PSYCHOSOCIAL` |
+| Soutien psychosocial | `activity_code == ACT_GROUP_PSYCHOSOCIAL` |
 
 Pour les lignes sélectionnées :
 
 - Participations : somme des `total_value` de `IND_PARTICIPATIONS` uniquement.
 - Séances : somme des `total_value` de `IND_SESSIONS_HELD` uniquement.
-- Groupes consolidés : nombre de lignes (clés distinctes) retenues, et non nombre de groupes de personnes.
+- Lignes consolidées : nombre de lignes (clés distinctes) retenues, et non nombre de groupes de personnes.
 - Barres par zone : somme des participations pour chaque `area_code`.
 
 Les participations ne représentent pas nécessairement des personnes distinctes.
@@ -219,11 +219,11 @@ Avec ce scénario, l'échelle est de 0 à 300.
 
 ### Résultats de référence
 
-| Filtre | Participations | Séances | Groupes | Zone A | Zone B | Zone C |
+| Filtre | Participations | Séances | Lignes consolidées | Zone A | Zone B | Zone C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Toutes | 652 | 28 | 12 | 295 | 225 | 132 |
 | Sensibilisation | 500 | 18 | 6 | 220 | 180 | 100 |
-| Soutien collectif | 152 | 10 | 6 | 75 | 45 | 32 |
+| Soutien psychosocial | 152 | 10 | 6 | 75 | 45 | 32 |
 
 Ces valeurs constituent des attentes de test, pas des valeurs de remplacement
 à utiliser en cas d'échec du chargement.
@@ -238,8 +238,9 @@ pipeline Python en amont.
 
 Le navigateur vérifie le succès de la réponse HTTP, la validité du JSON
 et le respect du contrat v1 avant d'afficher les résultats calculés.
-En cas d'erreur, il présente un message explicite et empêche l'utilisation
-des filtres sur des données invalides. Aucun ancien total statique ne doit être
+En cas d'erreur, il affiche « Impossible d’afficher les résultats. »,
+consigne le diagnostic technique dans la console JavaScript et désactive
+les filtres. Aucun ancien total statique ne doit être
 présenté comme un résultat fraîchement chargé ; aucune absence ne doit être
 transformée en zéro. La provenance affichée reste une déclaration issue de
 l'artefact, pas une preuve cryptographique d'authenticité.

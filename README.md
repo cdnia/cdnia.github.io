@@ -22,13 +22,13 @@ Les résultats numériques de l'accueil et du résumé de l'étude de cas sont c
 
 Période de reporting : mars 2025. Les zones et partenaires sont fictifs.
 
-| Activité | Participations | Séances | Groupes consolidés | Zone A | Zone B | Zone C |
+| Activité | Participations | Séances | Lignes consolidées | Zone A | Zone B | Zone C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Toutes | 652 | 28 | 12 | 295 | 225 | 132 |
 | Sensibilisation | 500 | 18 | 6 | 220 | 180 | 100 |
-| Soutien collectif | 152 | 10 | 6 | 75 | 45 | 32 |
+| Soutien psychosocial | 152 | 10 | 6 | 75 | 45 | 32 |
 
-Les valeurs par zone représentent les participations. Une participation n'est pas nécessairement une personne distincte. Un groupe consolidé correspond à une clé `(période, zone, activité, indicateur)`, et non à un groupe de personnes. L'échelle du graphique est commune aux trois filtres (0 à 300 pour ce scénario).
+Les valeurs par zone représentent les participations. Le nombre de participations ne correspond pas nécessairement au nombre de personnes distinctes. Chaque ligne consolidée correspond à une combinaison `(période, zone, activité, indicateur)`. L'échelle du graphique est commune aux trois filtres (0 à 300 pour ce scénario).
 
 ## Architecture et fonctionnalités
 
@@ -84,7 +84,7 @@ python3.13 -m http.server 8000 --bind 127.0.0.1
 
 Ouvrir `http://127.0.0.1:8000/`. L'ouverture directe via `file://` n'est pas prise en charge. Le serveur est destiné à la consultation locale et n'écoute que sur la boucle locale ; il ne constitue pas un serveur de production. L'arrêter avec `Ctrl+C` après utilisation.
 
-Sur l'accueil, vérifier le statut « JSON chargé », les trois filtres et la rubrique « Provenance des données ». Ouvrir « Voir mes projets », puis « Voir le projet » ; le résumé doit afficher les mêmes totaux que le filtre Toutes. Les liens vers la méthode, les sources, les règles métier et le retour aux projets permettent de poursuivre l'exploration.
+Sur l'accueil, vérifier le statut « Données chargées », les trois filtres et la rubrique « Provenance des données ». Ouvrir « Voir mes projets », puis « Voir le projet » ; le résumé doit afficher les mêmes totaux que le filtre Toutes. Les liens vers la méthode, les sources, les règles métier et le retour aux projets permettent de poursuivre l'exploration.
 
 ## Génération et tests
 

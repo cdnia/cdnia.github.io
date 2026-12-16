@@ -123,10 +123,16 @@ async function simulatedPage(response, { chart = true, protocol = "http:" } = {}
   const bars = Object.fromEntries(["A", "B", "C"].map(zone => [zone, element()]));
   const buttons = chart ? ["all", "awareness", "psychosocial"].map(filter => Object.assign(element(), { dataset: { filter } })) : [];
   const original = { document: globalThis.document, location: globalThis.location, fetch: globalThis.fetch };
+  const originalConsoleError = console.error;
+  const diagnostics = [];
   try {
     globalThis.document = { documentElement: { classList: { add() {} } }, getElementById: id => ids[id] ?? null, querySelectorAll: () => buttons, querySelector: selector => bars[selector.match(/"([ABC])"/)[1]] };
     globalThis.location = { protocol };
-    globalThis.fetch = async () => response;
+    console.error = (...args) => diagnostics.push(args);
+    globalThis.fetch = async () => {
+      if (response instanceof Error) throw response;
+      return response;
+    };
     await import(`../assets/js/site.js?test=${++run}`);
     await new Promise(resolve => setImmediate(resolve));
     const document = globalThis.document;
@@ -139,16 +145,20 @@ async function simulatedPage(response, { chart = true, protocol = "http:" } = {}
         finally { globalThis.document = previous; }
       };
     }
-    return { ids, bars, buttons };
+    return { ids, bars, buttons, diagnostics };
   } finally {
+    console.error = originalConsoleError;
     Object.assign(globalThis, original);
   }
 }
 const goodResponse = () => ({ ok: true, json: async () => copy() });
 
 test("home UI renders and switches filters after successful load", async () => {
-  const { ids, bars, buttons } = await simulatedPage(goodResponse());
-  assert.equal(ids["cpim-status"].textContent, "JSON chargé");
+  const { ids, bars, buttons, diagnostics } = await simulatedPage(goodResponse());
+  assert.deepEqual(diagnostics, []);
+  assert.equal(ids["cpim-message"].textContent, "Données fictives.");
+  assert.equal(ids["group-count"].textContent, "12 lignes consolidées");
+  assert.equal(ids["cpim-status"].textContent, "Données chargées");
   assert.equal(ids["participation-total"].textContent, "652");
   assert.equal(bars.A.style.width, "98.33%");
   assert.ok(buttons.every(b => !b.disabled));
@@ -158,7 +168,10 @@ test("home UI renders and switches filters after successful load", async () => {
   buttons[2].click();
   assert.equal(ids["participation-total"].textContent, "152");
   assert.equal(bars.A.style.width, "25.00%");
-  assert.equal(ids["cpim-feature-groups"].textContent, "12 groupes");
+  assert.equal(ids["group-count"].textContent, "6 lignes consolidées");
+  assert.match(ids["filter-announcement"].textContent, /soutien psychosocial/);
+  assert.match(ids["zone-chart"].attributes["aria-label"], /soutien psychosocial/);
+  assert.equal(ids["cpim-feature-groups"].textContent, "12 lignes");
   assert.equal(ids["cpim-provenance"].hidden, false);
   assert.ok(ids["cpim-source-commit"].href.endsWith(fixture.source.commit));
   assert.equal(ids["cpim-source-hash"].textContent, fixture.source.csv_sha256);
@@ -166,10 +179,10 @@ test("home UI renders and switches filters after successful load", async () => {
 
 test("case study UI uses the same data without requiring chart elements", async () => {
   const { ids } = await simulatedPage(goodResponse(), { chart: false });
-  assert.equal(ids["cpim-status"].textContent, "JSON chargé");
+  assert.equal(ids["cpim-status"].textContent, "Données chargées");
   assert.equal(ids["participation-total"].textContent, "652");
   assert.equal(ids["sessions-total"].textContent, "28");
-  assert.equal(ids["group-count"].textContent, "12 groupes consolidés");
+  assert.equal(ids["group-count"].textContent, "12 lignes consolidées");
 });
 
 test("UI reflects changed valid input", async () => {
@@ -181,9 +194,20 @@ test("UI reflects changed valid input", async () => {
 });
 
 test("UI refuses missing, malformed and invalid JSON on both pages", async () => {
-  for (const response of [{ ok: false, status: 404 }, { ok: true, json: async () => { throw new SyntaxError("Invalid JSON"); } }, { ok: true, json: async () => ({}) }]) {
+  const cases = [
+    [{ ok: false, status: 404 }, /HTTP 404/],
+    [{ ok: true, json: async () => { throw new SyntaxError("Invalid JSON"); } }, /Invalid JSON/],
+    [{ ok: true, json: async () => ({}) }, /Structure JSON invalide/],
+    [{ ok: true, json: async () => ({ ...copy(), rows: [] }) }, /12 lignes/],
+    [new TypeError("Failed to fetch"), /Failed to fetch/],
+  ];
+  for (const [response, expectedDiagnostic] of cases) {
     for (const chart of [true, false]) {
-      const { ids, buttons } = await simulatedPage(response, { chart });
+      const { ids, buttons, diagnostics } = await simulatedPage(response, { chart });
+      assert.equal(ids["cpim-message"].textContent, "Impossible d’afficher les résultats.");
+      assert.equal(diagnostics.length, 1);
+      assert.ok(diagnostics[0][1] instanceof Error);
+      assert.match(diagnostics[0][1].message, expectedDiagnostic);
       assert.equal(ids["cpim-status"].textContent, "Données indisponibles");
       for (const id of ["participation-total", "sessions-total", "group-count"]) assert.equal(ids[id].textContent, "—");
       assert.ok(buttons.every(b => b.disabled));
@@ -193,7 +217,10 @@ test("UI refuses missing, malformed and invalid JSON on both pages", async () =>
 });
 
 test("UI refuses file protocol when the module is executed", async () => {
-  const { ids, buttons } = await simulatedPage(goodResponse(), { protocol: "file:" });
+  const { ids, buttons, diagnostics } = await simulatedPage(goodResponse(), { protocol: "file:" });
+  assert.equal(ids["cpim-message"].textContent, "Impossible d’afficher les résultats.");
+  assert.equal(diagnostics.length, 1);
+  assert.match(diagnostics[0][1].message, /serveur web/);
   assert.equal(ids["cpim-status"].textContent, "Données indisponibles");
   assert.ok(buttons.every(b => b.disabled));
 });

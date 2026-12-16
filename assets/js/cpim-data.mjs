@@ -17,7 +17,7 @@ function requireData(condition, message) {
 }
 
 function safeSum(left, right) {
-  requireData(right <= Number.MAX_SAFE_INTEGER - left, "Somme hors de la plage des entiers sûrs.");
+  requireData(right <= Number.MAX_SAFE_INTEGER - left, "Somme supérieure à la valeur maximale autorisée.");
   return left + right;
 }
 
@@ -39,16 +39,16 @@ function summarize(rows, activity) {
 
 export function buildViews(data) {
   requireData(exactFields(data, ["schema_version", "data_kind", "source", "rows"]), "Structure JSON invalide.");
-  requireData(data.schema_version === 1 && data.data_kind === "synthetic", "Version ou nature des données non prise en charge.");
+  requireData(data.schema_version === 1 && data.data_kind === "synthetic", "Version du format ou type de données non pris en charge.");
   const source = data.source;
-  requireData(exactFields(source, ["repository", "commit", "csv_sha256"]), "Provenance invalide.");
-  requireData(source.repository === repository && typeof source.commit === "string" && /^[0-9a-f]{40}$/.test(source.commit) && typeof source.csv_sha256 === "string" && /^[0-9a-f]{64}$/.test(source.csv_sha256), "Provenance invalide.");
-  requireData(Array.isArray(data.rows) && data.rows.length === 12, "Couverture incomplète ou excessive du scénario v1.");
+  requireData(exactFields(source, ["repository", "commit", "csv_sha256"]), "Informations sur la source invalides.");
+  requireData(source.repository === repository && typeof source.commit === "string" && /^[0-9a-f]{40}$/.test(source.commit) && typeof source.csv_sha256 === "string" && /^[0-9a-f]{64}$/.test(source.csv_sha256), "Informations sur la source invalides.");
+  requireData(Array.isArray(data.rows) && data.rows.length === 12, "Le fichier doit contenir un tableau de 12 lignes.");
   const keys = new Set();
   for (const row of data.rows) {
-    requireData(exactFields(row, rowFields), "Champs de ligne invalides.");
-    requireData(row.reporting_period === period && areas.includes(row.area_code) && activities.includes(row.activity_code) && indicators.includes(row.indicator_code), "Période ou code hors du scénario v1.");
-    requireData(Number.isSafeInteger(row.total_value) && row.total_value >= 0, "Total entier non négatif et sûr attendu.");
+    requireData(exactFields(row, rowFields), "Les champs de la ligne ne correspondent pas au format attendu.");
+    requireData(row.reporting_period === period && areas.includes(row.area_code) && activities.includes(row.activity_code) && indicators.includes(row.indicator_code), "Période ou code non autorisé.");
+    requireData(Number.isSafeInteger(row.total_value) && row.total_value >= 0, "Le total doit être un entier positif ou nul, dans la plage autorisée.");
     const key = [row.reporting_period, row.area_code, row.activity_code, row.indicator_code].join("|");
     requireData(!keys.has(key), "Clé de consolidation en double.");
     keys.add(key);
@@ -59,6 +59,6 @@ export function buildViews(data) {
   const max = BigInt(Math.max(...Object.values(views.all.zones)));
   const rounded = ((max + 99n) / 100n) * 100n;
   const scale = rounded < 100n ? 100n : rounded;
-  requireData(scale <= BigInt(Number.MAX_SAFE_INTEGER), "Échelle du graphique hors de la plage des entiers sûrs.");
+  requireData(scale <= BigInt(Number.MAX_SAFE_INTEGER), "Échelle du graphique supérieure à la valeur maximale autorisée.");
   return { views, scale: Number(scale), source: { ...source } };
 }
