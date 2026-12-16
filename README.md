@@ -84,7 +84,7 @@ python3.13 -m http.server 8000 --bind 127.0.0.1
 
 Ouvrir `http://127.0.0.1:8000/`. L'ouverture directe via `file://` n'est pas prise en charge. Le serveur est destiné à la consultation locale et n'écoute que sur la boucle locale ; il ne constitue pas un serveur de production. L'arrêter avec `Ctrl+C` après utilisation.
 
-Sur l'accueil, vérifier le statut « JSON chargé », les trois filtres et la rubrique « Provenance des données ». Ouvrir « Explorer les projets », puis « Découvrir l'étude de cas » ; le résumé doit afficher les mêmes totaux que le filtre Toutes. Les liens vers la méthode, les sources, les règles métier et le retour aux projets permettent de poursuivre l'exploration.
+Sur l'accueil, vérifier le statut « JSON chargé », les trois filtres et la rubrique « Provenance des données ». Ouvrir « Voir mes projets », puis « Voir le projet » ; le résumé doit afficher les mêmes totaux que le filtre Toutes. Les liens vers la méthode, les sources, les règles métier et le retour aux projets permettent de poursuivre l'exploration.
 
 ## Génération et tests
 
