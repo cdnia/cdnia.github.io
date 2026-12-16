@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#08131d" />
     <meta
       name="description"
-      content="Étude de cas CDNIA : validation, révisions, consolidation et export CSV de données synthétiques avec Python."
+      content="Projet Python de validation et de consolidation de rapports mensuels sur la protection de l'enfance, à partir de données fictives."
     />
     <title>Child Protection Information Management — CDNIA</title>
     <link rel="stylesheet" href="../../assets/css/site.css" />
@@ -34,14 +34,14 @@
     <main id="content">
       <section class="hero wrap" aria-labelledby="project-title">
         <div class="hero-copy">
-          <div class="eyebrow">Étude de cas · Python · Qualité des données</div>
+          <div class="eyebrow">Projet Python — Gestion de l'information</div>
           <h1 id="project-title">
             Child Protection<br /><em>Information Management</em>
           </h1>
           <p>
-            Prototype personnel de traitement de rapports mensuels : contrôler
-            des données, gérer leurs révisions, consolider les observations
-            approuvées et produire un export CSV vérifiable.
+            Ce programme permet de contrôler les données de rapports mensuels,
+            de sélectionner la dernière version approuvée de chaque rapport
+            et de consolider les résultats dans un fichier CSV.
           </p>
           <div class="hero-actions">
             <a
@@ -50,23 +50,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Examiner le code source
+              Voir le code source
             </a>
             <a class="button secondary" href="#method">
-              Comprendre le traitement
+              Fonctionnement
             </a>
           </div>
           <div class="hero-mini">
             <span class="line" aria-hidden="true"></span>
-            Projet indépendant · Aucune affiliation institutionnelle
+            Projet personnel réalisé à partir de données fictives.
           </div>
         </div>
 
         <aside class="preview-shell" aria-labelledby="demo-title">
           <div class="preview-head">
             <div>
-              <small>SCÉNARIO FICTIF · MARS 2025</small>
-              <strong id="demo-title">Résultats de démonstration</strong>
+              <small>MARS 2025 — DONNÉES FICTIVES</small>
+              <strong id="demo-title">Résultats consolidés</strong>
             </div>
             <span class="chart-caption" id="cpim-status" role="status">
               Données non chargées
@@ -76,12 +76,11 @@
             <div class="metric">
               <span class="metric-label">Participations</span>
               <strong class="metric-value" id="participation-total">—</strong>
-              <span class="metric-desc">Pas des personnes distinctes</span>
+              <span class="metric-desc">Une personne peut participer plusieurs fois.</span>
             </div>
             <div class="metric">
               <span class="metric-label">Séances réalisées</span>
               <strong class="metric-value" id="sessions-total">—</strong>
-              <span class="metric-desc">Dans le jeu de données fictif</span>
             </div>
           </div>
           <div class="chart-panel">
@@ -90,9 +89,7 @@
               <span>2025-03</span>
             </div>
             <p class="chart-caption">
-              Regroupements par période, zone fictive, activité et indicateur.
-              Les valeurs sont illustratives et non des résultats humanitaires
-              réels.
+              Les résultats sont regroupés par période, zone, activité et indicateur.
             </p>
           </div>
           <p class="chart-caption cpim-message" id="cpim-message">
@@ -110,7 +107,7 @@
             <p>Provenance déclarée dans le JSON, sans signature cryptographique.</p>
           </details>
           <p class="visual-disclaimer">
-            Aucun dossier individuel ni aucune donnée personnelle réelle.
+            Aucune donnée personnelle réelle n'est utilisée dans ce projet.
           </p>
         </aside>
       </section>
@@ -121,35 +118,35 @@
             <div>
               <div class="eyebrow">01 / Problème traité</div>
               <h2 id="problem-title">
-                Des fichiers reçus.<br />Des décisions traçables.
+                Gestion des rapports mensuels
               </h2>
             </div>
             <p>
-              Plusieurs partenaires fictifs transmettent des rapports qui
-              peuvent être corrigés. Additionner sans contrôler les versions
-              risquerait de produire un résultat trompeur.
+              Un même rapport peut être transmis plusieurs fois à la suite de
+              corrections. Il faut identifier la version à retenir pour éviter
+              de comptabiliser plusieurs fois les mêmes données.
             </p>
           </div>
           <div class="expertise">
             <article class="expertise-card">
               <span class="expertise-number">01 /</span>
               <h3>Référentiels</h3>
-              <p>Contrôler les codes autorisés, les champs et les relations.</p>
+              <p>Vérifier les codes, les champs obligatoires et les relations entre les données.</p>
             </article>
             <article class="expertise-card">
               <span class="expertise-number">02 /</span>
               <h3>Révisions</h3>
-              <p>Vérifier les chaînes de versions d'un même rapport.</p>
+              <p>Vérifier l'historique des versions d'un même rapport.</p>
             </article>
             <article class="expertise-card">
               <span class="expertise-number">03 /</span>
-              <h3>Consolidation</h3>
+              <h3>Choix de la version</h3>
               <p>Retenir la dernière révision approuvée de chaque rapport.</p>
             </article>
             <article class="expertise-card">
               <span class="expertise-number">04 /</span>
-              <h3>Restitution</h3>
-              <p>Produire des résultats consolidés et un export CSV.</p>
+              <h3>Consolidation et export</h3>
+              <p>Consolider les données retenues et exporter les résultats en CSV.</p>
             </article>
           </div>
         </section>
@@ -161,13 +158,13 @@
             <div>
               <div class="eyebrow">02 / Méthode</div>
               <h2 id="method-title">
-                Du contrôle qualité<br />à la consolidation.
+                Étapes du traitement
               </h2>
             </div>
             <p>
-              Le programme valide les données avant toute consolidation. Une
-              validation échouée ou incomplète bloque la production des
-              résultats.
+              Le programme vérifie les données avant de les consolider. Si une
+              erreur est détectée ou si la validation est incomplète, aucun
+              résultat consolidé n'est produit.
             </p>
           </div>
           <div class="featured">
@@ -175,15 +172,15 @@
               <div
                 class="schematic"
                 role="group"
-                aria-label="Étapes du pipeline Python"
+                aria-label="Étapes du traitement des données"
               >
-                <div class="pipeline-header">PIPELINE PYTHON · DONNÉES CSV</div>
+                <div class="pipeline-header">TRAITEMENT DES FICHIERS CSV</div>
                 <div class="pipeline-node">
-                  <span>01 · Sources synthétiques</span><span>8 CSV</span>
+                  <span>01 · Données d’entrée</span><span>8 fichiers CSV</span>
                 </div>
                 <div class="pipeline-arrow" aria-hidden="true">↓</div>
                 <div class="pipeline-node">
-                  <span>02 · Validation progressive</span><span>5 étapes</span>
+                  <span>02 · Validation des données</span><span>5 étapes</span>
                 </div>
                 <div class="pipeline-arrow" aria-hidden="true">↓</div>
                 <div class="pipeline-node">
@@ -197,13 +194,12 @@
               </div>
             </div>
             <div class="feature-content">
-              <span class="tiny-label">Implémentation consultable</span>
-              <h3>Une chaîne de traitement reproductible</h3>
+              <h3>Fonctionnement du programme</h3>
               <p>
-                Cinq étapes de validation produisent les états PASS, FAIL ou
-                SKIPPED. Les observations de versions remplacées ne sont pas
-                additionnées. Une interface en ligne de commande permet de
-                valider, consolider et exporter les résultats.
+                Le programme vérifie les données en cinq étapes. Seules les données
+                issues de la dernière version approuvée de chaque rapport
+                sont retenues. La validation, la consolidation et l'export
+                CSV sont accessibles en ligne de commande.
               </p>
               <div class="tag-list">
                 <span class="tag">Python 3.13</span>
@@ -217,7 +213,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Lire les instructions de reproduction →
+                Documentation technique →
               </a>
             </div>
           </div>
@@ -230,13 +226,12 @@
             <div>
               <div class="eyebrow">03 / Règles métier</div>
               <h2 id="business-rules-title">
-                La dernière révision<br />approuvée compte.
+                Sélection de la dernière version approuvée
               </h2>
             </div>
             <p>
-              Exemple de référence tiré des fichiers synthétiques de mars 2025 : le rapport
-              RPT_002 possède deux révisions, mais une seule contribue à la
-              consolidation.
+              Dans cet exemple, le rapport RPT_002 a été transmis deux fois.
+              Seule sa dernière version approuvée est retenue.
             </p>
           </div>
           <div class="featured">
@@ -265,23 +260,23 @@
                 </div>
                 <p class="chart-caption">
                   Résultat : 225 participations et 9 séances. SUB_004 reste
-                  exclue du calcul, sans être effacée des fichiers sources.
+                  exclue du calcul, mais conservée dans les fichiers sources.
                 </p>
               </div>
             </div>
             <div class="feature-content">
-              <span class="tiny-label">Décision de consolidation</span>
-              <h3>Une seule version approuvée par rapport</h3>
+              <span class="tiny-label">Règle de sélection</span>
+              <h3>Une seule version retenue par rapport</h3>
               <p>
-                Après validation du lot, le programme compare les numéros des
-                révisions approuvées. Pour RPT_002, SUB_003 reste retenue, même
-                si SUB_004 est plus récente. Additionner les deux versions
-                donnerait à tort 480 participations et 19 séances.
+                Le programme retient la version approuvée dont le numéro de révision
+                est le plus élevé. Dans cet exemple, SUB_003 est retenue, car
+                SUB_004 n'a pas encore été approuvée. L'addition des deux
+                versions donnerait à tort 480 participations et 19 séances.
               </p>
               <div class="tag-list">
                 <span class="tag">Traçabilité des révisions</span>
-                <span class="tag">Sélection numérique</span>
-                <span class="tag">Non-double comptage des versions</span>
+                <span class="tag">Gestion des versions</span>
+                <span class="tag">Prévention du double comptage</span>
               </div>
               <a
                 class="feature-link"
@@ -289,7 +284,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Examiner les tests de sélection →
+                Tests de sélection des rapports →
               </a>
             </div>
           </div>
@@ -307,20 +302,20 @@
               <h3>Deux versions approuvées</h3>
               <p>
                 Pour RPT_001, SUB_002 (révision 2) remplace SUB_001 (révision 1)
-                dans le calcul. Les deux versions restent traçables.
+                dans le calcul. Les deux versions sont conservées dans les fichiers sources.
               </p>
             </article>
             <article class="expertise-card">
               <span class="expertise-number">03 / Absence</span>
               <h3>Aucune version approuvée</h3>
               <p>
-                Le rapport ne contribue pas au résultat. Cela ne signifie pas
-                que son activité est nulle.
+                Le rapport est exclu du calcul. L'absence de données approuvées
+                ne signifie pas qu'aucune activité n'a été réalisée.
               </p>
             </article>
             <article class="expertise-card">
               <span class="expertise-number">04 / Limite</span>
-              <h3>Chevauchements entre partenaires</h3>
+              <h3>Doublons entre partenaires</h3>
               <p>
                 La sélection évite de cumuler les révisions d'un même rapport.
                 Elle ne détecte pas les activités déclarées en double par des
@@ -335,15 +330,11 @@
         <section id="proof" aria-labelledby="proof-title">
           <div class="section-head">
             <div>
-              <div class="eyebrow">04 / Preuves et limites</div>
+              <div class="eyebrow">04 / Tests et limites</div>
               <h2 id="proof-title">
-                Vérifier les résultats.<br />Reconnaître les limites.
+                Tests, documentation et limites
               </h2>
             </div>
-            <p>
-              Un portfolio technique doit permettre d'examiner le code et de
-              comprendre ce qui a réellement été testé.
-            </p>
           </div>
           <div class="practice-list">
             <div class="practice-step">
@@ -351,16 +342,15 @@
               <div>
                 <strong>Tests automatisés</strong>
                 <span
-                  >219 tests Pytest réussis lors du contrôle documenté du 1er
-                  novembre 2026. Ils n'ont pas été relancés pour cette
-                  page.</span
+                  >Le 1er novembre 2026, les 219 tests automatisés du moteur Python
+                  ont été exécutés avec succès.</span
                 >
               </div>
             </div>
             <div class="practice-step">
               <span class="number">02</span>
               <div>
-                <strong>Documentation vérifiable</strong>
+                <strong>Documentation technique</strong>
                 <span
                   >Le dépôt contient le dictionnaire de données, les règles de
                   validation et les procédures d'exécution.</span
@@ -370,11 +360,12 @@
             <div class="practice-step">
               <span class="number">03</span>
               <div>
-                <strong>Limites explicites</strong>
+                <strong>Limites du projet</strong>
                 <span
-                  >Prototype pédagogique sans déploiement humanitaire réel. Les
-                  données sont fictives ; la validation technique ne remplace
-                  pas une approbation métier.</span
+                  >Le projet n'a pas été déployé au sein d'une organisation
+                  humanitaire. Les données utilisées sont fictives. Les contrôles
+                  automatiques ne remplacent pas l'approbation des rapports
+                  par les responsables concernés.</span
                 >
               </div>
             </div>
@@ -386,10 +377,9 @@
     <footer>
       <div class="wrap footer-inner">
         <div>
-          © 2026 CDNIA · Projet personnel de démonstration.<br />
-          Données entièrement synthétiques.
+          © 2026 CDNIA
         </div>
-        <a href="../../index.html#projects">Retour au portfolio ↑</a>
+        <a href="../../index.html#projects">Retour aux projets</a>
       </div>
     </footer>
     <script type="module" src="../../assets/js/site.js"></script>
