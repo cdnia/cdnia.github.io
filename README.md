@@ -1,26 +1,24 @@
 # CDNIA — Portfolio technique
 
-Portfolio personnel consacré aux projets en **génie logiciel**, **ingénierie des données**, **visualisation**, **SIG/GIS** et **systèmes informatiques**.
-
-L'objectif est de présenter des réalisations vérifiables : aperçu visuel, décisions techniques, code source, tests et limites.
+Ce dépôt contient les sources de mon portfolio informatique et sa documentation. J’y présente mes projets personnels en développement logiciel, traitement et analyse de données, systèmes d’information géographique (SIG), systèmes et réseaux.
 
 > **État :** développement en cours. La publication GitHub Pages est volontairement suspendue ; le dépôt de code reste public.
 
 ## Projet principal — Child Protection Information Management
 
-Prototype Python de gestion de rapports mensuels sur des **données entièrement synthétiques**. Il valide les référentiels, les rapports, les soumissions et leurs observations, sélectionne la dernière révision approuvée de chaque rapport, puis consolide les observations retenues et exporte les résultats en CSV.
+Programme Python de validation et de consolidation de rapports mensuels sur la protection de l’enfance, réalisé à partir de **données fictives**. Il valide les référentiels, les rapports, les soumissions et leurs observations, sélectionne la dernière révision approuvée de chaque rapport, puis consolide les observations retenues et exporte les résultats en CSV.
 
-- [Étude de cas visuelle (source HTML)](projects/child_protection_information_management/index.html)
+- [Page de présentation du projet (HTML)](projects/child_protection_information_management/index.html)
 - [Moteur Python et documentation](https://github.com/cdnia/child_protection_information_management)
 - [Version de référence du moteur : `73ef337`](https://github.com/cdnia/child_protection_information_management/commit/73ef3373c8e0949d6e09c0c1e02688eb819ebb08)
 - [Contrat de données v1](docs/portfolio_data_contract.md)
-- [Instantané JSON versionné](assets/data/cpim_demo.json)
+- [Fichier JSON versionné](assets/data/cpim_demo.json)
 
-Les résultats numériques de l'accueil et du résumé de l'étude de cas sont calculés à partir de l'instantané JSON généré par le moteur Python et son outil de conversion. Les exemples de règles métier de l'étude de cas illustrent le scénario de référence : ils ne sont pas recalculés depuis le JSON consolidé.
+Les indicateurs de la page d’accueil et de la page du projet sont calculés à partir du fichier JSON obtenu après conversion du CSV exporté par le programme Python. Les exemples de règles métier de la page du projet sont fixes et ne sont pas recalculés à partir du JSON.
 
 ### Scénario de démonstration
 
-Période de reporting : mars 2025. Les zones et partenaires sont fictifs.
+Période des rapports : mars 2025. Les zones et partenaires sont fictifs.
 
 | Activité | Participations | Séances | Lignes consolidées | Zone A | Zone B | Zone C |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,9 +39,9 @@ Les valeurs par zone représentent les participations. Le nombre de participatio
     -> accueil interactif et résumé de l'étude de cas
 ```
 
-Le générateur contrôle l'origine, le commit et la propreté du dépôt Python, exécute le moteur depuis un instantané Git temporaire et produit un JSON déterministe. Le navigateur vérifie le contrat avant d'afficher les résultats. En cas de chargement impossible ou de données invalides, les compteurs restent indisponibles et les filtres sont désactivés. La provenance déclarée comprend le dépôt source, le commit et le SHA-256 du CSV ; elle n'est pas une signature cryptographique.
+Le générateur vérifie l’URL du dépôt Git distant, le commit de référence et l’absence de modifications locales (y compris les changements indexés et les fichiers non suivis non ignorés). Il exécute le moteur à partir d’une archive Git temporaire de ce commit et produit un fichier JSON déterministe. Le navigateur vérifie le contrat avant d'afficher les résultats. En cas de chargement impossible ou de données invalides, les compteurs restent indisponibles et les filtres sont désactivés. La provenance déclarée comprend le dépôt source, le commit et le SHA-256 du CSV ; elle n'est pas une signature cryptographique.
 
-Le site comprend une navigation responsive, un graphique filtrable, une étude de cas avec des illustrations de règles métier et des cartes de projets envisagés. Ces derniers ne sont pas présentés comme des réalisations achevées.
+Le site comprend une interface adaptée aux différentes tailles d’écran, un graphique avec des filtres par activité, une page de présentation du projet avec des exemples de règles métier et des rubriques consacrées aux projets à venir.
 
 ## Technologies et structure
 
@@ -82,13 +80,13 @@ Le JSON versionné suffit à consulter la démonstration : le dépôt Python et 
 python3.13 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ouvrir `http://127.0.0.1:8000/`. L'ouverture directe via `file://` n'est pas prise en charge. Le serveur est destiné à la consultation locale et n'écoute que sur la boucle locale ; il ne constitue pas un serveur de production. L'arrêter avec `Ctrl+C` après utilisation.
+Ouvrir `http://127.0.0.1:8000/`. Les pages doivent être consultées via HTTP ou HTTPS, et non directement depuis le système de fichiers (`file://`). Le serveur est destiné à la consultation locale et n'écoute que sur la boucle locale ; il ne constitue pas un serveur de production. L'arrêter avec `Ctrl+C` après utilisation.
 
-Sur l'accueil, vérifier le statut « Données chargées », les trois filtres et la rubrique « Provenance des données ». Ouvrir « Voir mes projets », puis « Voir le projet » ; le résumé doit afficher les mêmes totaux que le filtre Toutes. Les liens vers la méthode, les sources, les règles métier et le retour aux projets permettent de poursuivre l'exploration.
+Sur l’accueil, vérifier le statut « Données chargées », les trois filtres et la rubrique « Provenance des données ». Cliquer sur « Voir mes projets », puis sur « Voir le projet ». Les compteurs de la page du projet doivent afficher les mêmes totaux que le filtre « Toutes » de l’accueil.
 
 ## Génération et tests
 
-Prérequis pour la génération : Git, Python 3.13 et une copie locale propre du dépôt Python au commit `73ef3373c8e0949d6e09c0c1e02688eb819ebb08`, avec une origine Git conforme au contrat. Utiliser le chemin réel de cette copie à la place du chemin d'exemple. Depuis la racine du portfolio :
+Prérequis pour la génération : Git, Python 3.13 et une copie locale du dépôt Python sans modifications locales ni fichiers non suivis non ignorés, au commit `73ef3373c8e0949d6e09c0c1e02688eb819ebb08`, avec une origine Git conforme au contrat. Utiliser le chemin réel de cette copie à la place du chemin d'exemple. Depuis la racine du portfolio :
 
 ```sh
 python3.13 -B -S -m unittest discover -s tests -v
@@ -103,17 +101,16 @@ Pour les tests JavaScript, utiliser Node.js 22.16 ou ultérieur :
 node --test tests/test_cpim_data.mjs
 ```
 
-Sous Linux, contrôler l'artefact de référence :
+Sous Linux, vérifier l’empreinte SHA-256 du fichier JSON :
 
 ```sh
 sha256sum assets/data/cpim_demo.json
 ```
 
-| Artefact | SHA-256 de référence |
+| Fichier | SHA-256 de référence |
 | --- | --- |
 | CSV consolidé (785 octets) | `6e53899e0e08d1c4ca1952110b7cd05848f4bd2eef3122ec03b48ad8be801ea6` |
 | JSON (2 691 octets) | `146ee722f248bca603f1af909355074cba0ea24d08a8b4cbe9dafd2058ca6327` |
-
 
 ### Vérifications réalisées
 
@@ -129,11 +126,11 @@ Les tests du générateur comprennent des cas d'intégration avec un moteur fict
 
 ## Publication et limites
 
-GitHub Pages reste volontairement non publié pendant le développement. Le dépôt public permet de consulter les sources, mais l'URL `https://cdnia.github.io/` n'est pas présentée comme une démonstration hébergée disponible. Aucun déploiement ni workflow d'intégration continue n'est fourni dans ce dépôt.
+La publication du site sur GitHub Pages est suspendue pendant le développement. Le code source reste accessible dans ce dépôt public. Aucun déploiement ni workflow d’intégration continue n’est fourni dans ce dépôt.
 
 Le portfolio ne consolide pas les données en temps réel, ne traite aucune donnée personnelle réelle et ne fournit ni application métier de production, ni tableau de bord connecté à des données réelles, ni cartographie interactive. Le contrat v1 est limité au scénario synthétique de mars 2025. Les données déclarées et les empreintes ne garantissent pas l'authenticité cryptographique de la source.
 
-Perspectives : élargir les démonstrations, approfondir l'accessibilité et les tests de compatibilité, documenter la reproduction sur un autre environnement et préparer une publication maîtrisée. Les fonctionnalités futures ne sont pas présentées comme réalisées.
+Travaux prévus : ajouter d’autres projets, approfondir les tests d’accessibilité et de compatibilité, vérifier la reproductibilité sur un autre environnement et préparer la mise en ligne du portfolio.
 
 ## Données et réutilisation
 

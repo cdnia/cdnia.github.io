@@ -1,13 +1,13 @@
 # Contrat de données — Child Protection Information Management
 
 **Version du contrat :** 1.  
-**État :** générateur et chargement JSON implémentés.
+**État :** format utilisé par le générateur et le site web.
 
 ## 1. Objectif et périmètre
 
-Le portfolio doit consommer un instantané JSON généré à partir du CSV consolidé
-par le moteur Python, plutôt que des totaux saisis manuellement dans JavaScript.
-Le site reste statique ; il ne lance pas Python dans le navigateur.
+Le portfolio utilise un fichier JSON généré à partir du CSV consolidé par le
+moteur Python. Les indicateurs sont calculés en JavaScript à partir de ce fichier.
+Le traitement Python est exécuté séparément du site web, qui reste statique.
 
 Le contrat v1 couvre uniquement le scénario synthétique de mars 2025 fourni par
 le projet. Il ne définit pas un format universel pour des données humanitaires.
@@ -29,12 +29,12 @@ Dépôt Python -> validation -> consolidation -> export CSV
                      filtres et graphiques du portfolio
 ```
 
-Le CSV consolidé est le résultat de référence du moteur Python. Le JSON est un
-artefact dérivé destiné au navigateur. Il ne remplace ni les fichiers sources,
-ni la validation Python, ni les règles d'approbation des soumissions.
+Le CSV consolidé est le résultat de référence du moteur Python. Le fichier JSON
+est généré à partir du CSV pour l’affichage des résultats. Il ne remplace ni les
+fichiers sources, ni la validation Python, ni les règles d’approbation des soumissions.
 
 Emplacement dans `cdnia.github.io` : `assets/data/cpim_demo.json`.
-Cet artefact est produit par `scripts/generate_cpim_demo.py`.
+Ce fichier est généré par `scripts/generate_cpim_demo.py`.
 
 ## 3. Structure JSON
 
@@ -56,9 +56,10 @@ L'objet `source` comporte exactement trois propriétés obligatoires :
 | `csv_sha256` | chaîne | SHA-256 des octets exacts de l'export CSV : 64 caractères hexadécimaux minuscules |
 
 Le commit doit correspondre à l'état réellement utilisé pour produire le CSV.
-Le générateur vérifie l'origine Git, le commit de référence et la propreté du
-dépôt avant et après l'export. Il exécute le moteur depuis une archive Git
-temporaire des sources et des données de ce commit. Une empreinte ou un
+Avant et après l’export, le générateur vérifie l’URL du dépôt Git distant, le
+commit de référence et l’absence de modifications locales (y compris les
+changements indexés et les fichiers non suivis non ignorés). Il exécute le moteur
+à partir d’une archive Git temporaire des sources et des données de ce commit. Une empreinte ou un
 identifiant déclaré ne prouve pas à lui seul l'origine du fichier.
 
 Chaque objet de `rows` conserve exactement les cinq colonnes du CSV :
@@ -77,9 +78,9 @@ présentes exactement une fois (3 zones × 2 activités × 2 indicateurs).
 Cette contrainte est propre à la démonstration v1 et ne doit pas être imposée
 aux autres lots que le moteur Python peut traiter.
 
-Une valeur nulle au sens numérique (`0`) est valide. Une ligne manquante, une
-valeur JSON `null`, une chaîne numérique, un booléen ou une valeur négative ne
-sont pas des équivalents de zéro.
+La valeur numérique `0` est autorisée. Une ligne manquante, une valeur JSON
+`null`, une chaîne numérique, un booléen ou une valeur négative sont refusés ;
+ils ne sont pas remplacés par zéro.
 
 Les totaux par indicateur sur l'ensemble des lignes doivent également rester
 dans la plage des entiers sûrs de JavaScript (jusqu'à 9 007 199 254 740 991).
@@ -191,7 +192,8 @@ attendue du générateur.
 
 ## 5. Calculs du site
 
-Les filtres sont des vues des mêmes lignes, et non des jeux de données séparés :
+Tous les filtres utilisent le même fichier JSON. Les lignes retenues dépendent
+de l’activité sélectionnée :
 
 | Filtre | Sélection |
 | --- | --- |
@@ -203,17 +205,17 @@ Pour les lignes sélectionnées :
 
 - Participations : somme des `total_value` de `IND_PARTICIPATIONS` uniquement.
 - Séances : somme des `total_value` de `IND_SESSIONS_HELD` uniquement.
-- Lignes consolidées : nombre de lignes (clés distinctes) retenues, et non nombre de groupes de personnes.
+- Lignes consolidées : nombre de lignes retenues, chacune correspondant à une clé distincte.
 - Barres par zone : somme des participations pour chaque `area_code`.
 
-Les participations ne représentent pas nécessairement des personnes distinctes.
+Le nombre de participations ne correspond pas nécessairement au nombre de personnes distinctes.
 Les séances et les participations ne doivent jamais être additionnées entre elles.
 Les libellés français restent dans la présentation du site ; les codes techniques
 sont conservés dans les données.
 
 L'échelle des barres reste commune à tous les filtres : maximum des totaux par
-zone toutes activités confondues, arrondi à la centaine supérieure, avec un
-minimum de 100 pour éviter une division par zéro. Si l'arrondi dépasse la plage
+zone toutes activités confondues, arrondi au multiple de 100 supérieur ou égal,
+avec un minimum de 100 pour éviter une division par zéro. Si l'arrondi dépasse la plage
 d'entiers sûrs de JavaScript, le jeu de données doit être refusé pour cette vue.
 Avec ce scénario, l'échelle est de 0 à 300.
 
@@ -225,37 +227,38 @@ Avec ce scénario, l'échelle est de 0 à 300.
 | Sensibilisation | 500 | 18 | 6 | 220 | 180 | 100 |
 | Soutien psychosocial | 152 | 10 | 6 | 75 | 45 | 32 |
 
-Ces valeurs constituent des attentes de test, pas des valeurs de remplacement
-à utiliser en cas d'échec du chargement.
+Ces valeurs servent de référence pour les tests. Elles ne doivent pas être
+affichées à la place des résultats en cas d’échec du chargement.
 
 ## 6. Exigences de validation et gestion des erreurs
 
 Le générateur contrôle les colonnes CSV, les clés, les types, la période,
-les codes, les doublons et la couverture du scénario. Il refuse un CSV
-invalide plutôt que de produire des résultats partiels ou de corriger des valeurs
-silencieusement. La validation du CSV par le générateur ne remplace pas le
-pipeline Python en amont.
+les codes, l’absence de doublons et la présence de toutes les combinaisons
+attendues. Il refuse un CSV invalide : il ne produit pas de résultats partiels
+et ne corrige pas automatiquement les valeurs. Cette validation du CSV ne
+remplace pas les contrôles effectués par le moteur Python avant l’export.
 
 Le navigateur vérifie le succès de la réponse HTTP, la validité du JSON
 et le respect du contrat v1 avant d'afficher les résultats calculés.
 En cas d'erreur, il affiche « Impossible d’afficher les résultats. »,
 consigne le diagnostic technique dans la console JavaScript et désactive
-les filtres. Aucun ancien total statique ne doit être
-présenté comme un résultat fraîchement chargé ; aucune absence ne doit être
-transformée en zéro. La provenance affichée reste une déclaration issue de
-l'artefact, pas une preuve cryptographique d'authenticité.
+les filtres. Les compteurs restent indisponibles et la provenance est masquée.
+Aucune ancienne valeur ni aucun zéro ne doit remplacer les résultats manquants.
+Les informations sur la source proviennent du fichier JSON ; elles ne constituent
+pas une preuve cryptographique d’authenticité.
 
 Le JSON généré est déterministe : UTF-8 sans BOM, fins de ligne LF, lignes
 triées par leur clé, ordre de propriétés stable, indentation de deux espaces et
-fin de fichier avec un saut de ligne. Aucun horodatage de génération variable
-n'est nécessaire pour v1. La date de reporting est conservée dans les lignes.
+fin de fichier avec un saut de ligne. La version 1 ne contient pas d’horodatage
+de génération. La période des rapports est conservée dans les lignes.
 
 ## 7. Génération, consultation locale et limites
 
 ### Génération
 
-Prérequis : Git, Python 3.13 et une copie locale propre du dépôt Python au
-commit de référence, avec `origin` pointant vers le dépôt indiqué dans `source`.
+Prérequis : Git, Python 3.13 et une copie locale du dépôt Python au commit de
+référence, sans modifications locales ni fichiers non suivis non ignorés.
+Le dépôt distant `origin` doit correspondre au dépôt indiqué dans `source`.
 Depuis la racine du portfolio, exécuter (en adaptant le chemin) :
 
 ```sh
@@ -268,18 +271,18 @@ ne télécharge pas de dépendances, ne modifie pas le dépôt source et ne dép
 pas d'un ancien export. Les tests de conversion et d'intégration avec un dépôt
 fictif ne remplacent pas la génération avec le moteur de référence.
 
-Un fichier JSON existant identique est conservé. Un fichier différent n'est
-pas écrasé : son remplacement nécessite une décision explicite. La provenance
+Si le fichier JSON existe déjà avec un contenu identique, il est conservé.
+Si son contenu est différent, le générateur refuse de le remplacer. La provenance
 repose sur le dépôt local de confiance et l'interpréteur utilisé ; elle ne
 constitue pas une signature cryptographique.
 
 ### Consultation locale
 
-Pour la consultation locale avec chargement JSON par
-`fetch()`, un serveur HTTP doit servir la racine de `cdnia.github.io`.
-Le protocole `file://` n'est pas retenu pour ce mode de consultation.
-Par défaut, le serveur doit écouter uniquement sur une interface de boucle
-locale, par exemple `127.0.0.1`, sans exposition au réseau local.
+Pour consulter le site localement, utiliser un serveur HTTP qui sert la racine
+de `cdnia.github.io`. Le chargement du JSON utilise `fetch()` ; l’ouverture
+directe des pages via `file://` n’est pas prise en charge. Le serveur local doit
+écouter uniquement sur une adresse de boucle locale, par exemple `127.0.0.1`,
+sans être accessible depuis le réseau local.
 
 Depuis la racine du portfolio, démarrer un serveur local :
 
@@ -293,14 +296,15 @@ du JSON chargé. Les exemples de règles métier restent des illustrations
 fixes du scénario de référence. En cas de chargement impossible ou invalide,
 les compteurs restent indisponibles et les filtres sont désactivés.
 
-Les tests du calcul et du contrat côté navigateur utilisent le module
-`node:test`, sans dépendance externe (Node.js 22.16 ou ultérieur) :
+Les tests des calculs, de la validation du JSON et des interactions avec une
+interface simulée utilisent le module `node:test`, sans dépendance externe
+(Node.js 22.16 ou ultérieur) :
 
 ```sh
 node --test tests/test_cpim_data.mjs
 ```
 
-GitHub Pages reste volontairement non publié. Le site ne traite aucune donnée
+La publication sur GitHub Pages est suspendue. Le site ne traite aucune donnée
 réelle et n'effectue pas de consolidation Python en temps réel.
 
 ## 8. Sources de référence
