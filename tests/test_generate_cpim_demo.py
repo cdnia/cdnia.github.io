@@ -101,7 +101,7 @@ class ConversionTests(unittest.TestCase):
         rows = [row[:4] + ["0"] for row in REFERENCE_ROWS]
         rows[0][-1] = str(generator.MAX_SAFE)
         rows[2][-1] = "1"
-        with self.assertRaisesRegex(ValueError, "Somme"):
+        with self.assertRaisesRegex(ValueError, "somme par indicateur"):
             generator.convert_csv(csv_bytes(rows), generator.REFERENCE_COMMIT)
 
     def test_scale_overflow(self):
@@ -204,17 +204,17 @@ class RepositoryTests(unittest.TestCase):
 
     def test_dirty_repository_refused(self):
         (self.repo / "data" / "fixture.csv").write_bytes(b"changed")
-        with self.assertRaisesRegex(ValueError, "propre"):
+        with self.assertRaisesRegex(ValueError, "modifications locales ou des fichiers non suivis"):
             generator.generate(self.repo)
 
     def test_untracked_file_refused(self):
         (self.repo / "untracked").touch()
-        with self.assertRaisesRegex(ValueError, "propre"):
+        with self.assertRaisesRegex(ValueError, "modifications locales ou des fichiers non suivis"):
             generator.verify_repository(self.repo)
 
     def test_wrong_origin_refused(self):
         self.run_git("remote", "set-url", "origin", "https://example.invalid/repo.git")
-        with self.assertRaisesRegex(ValueError, "Origine"):
+        with self.assertRaisesRegex(ValueError, "dépôt distant origin"):
             generator.verify_repository(self.repo)
 
     def test_wrong_commit_refused(self):
