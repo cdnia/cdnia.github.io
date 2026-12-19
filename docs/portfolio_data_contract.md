@@ -1,7 +1,7 @@
 # Contrat de données — Child Protection Information Management
 
 **Version du contrat :** 1.  
-**État :** format utilisé par le générateur et le site web.
+**État :** format utilisé par le générateur et le site web publié.
 
 ## 1. Objectif et périmètre
 
@@ -304,8 +304,30 @@ interface simulée utilisent le module `node:test`, sans dépendance externe
 node --test tests/test_cpim_data.mjs
 ```
 
-La publication sur GitHub Pages est suspendue. Le site ne traite aucune donnée
-réelle et n'effectue pas de consolidation Python en temps réel.
+### Consultation en ligne
+
+Le portfolio est publié sur GitHub Pages depuis la branche `main`, à la
+racine du dépôt. Le fichier `.nojekyll` permet de servir les fichiers
+statiques sans traitement Jekyll. Les pages et le JSON sont accessibles
+en HTTPS :
+
+- [Page d’accueil](https://cdnia.github.io/)
+- [Étude de cas](https://cdnia.github.io/projects/child_protection_information_management/index.html)
+- [Fichier JSON](https://cdnia.github.io/assets/data/cpim_demo.json)
+
+Le navigateur charge le fichier JSON versionné, applique les contrôles du
+contrat v1 et calcule les indicateurs comme en consultation locale. Le
+générateur Python est exécuté séparément ; GitHub Pages ne l’exécute pas
+lors de la consultation du site.
+
+Le 19 décembre 2026, le déploiement du commit `ef13eba` a été suivi d’une
+vérification en ligne des deux pages, de la provenance de l’accueil et
+des trois filtres du tableau de bord. Les valeurs observées correspondent
+aux résultats de référence de la section 5. Cette vérification ne change
+ni le format du contrat, ni les données de référence.
+
+Le site ne traite aucune donnée personnelle réelle et n'effectue pas de
+consolidation Python en temps réel.
 
 ## 8. Sources de référence
 
