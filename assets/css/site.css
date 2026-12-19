@@ -513,6 +513,11 @@ section {
   overflow: hidden;
   background: var(--surface);
 }
+/* Separate the two panels according to their document order. */
+.featured > :first-child {
+  border-right: 1px solid var(--line);
+}
+
 .feature-visual {
   min-height: 310px;
   display: flex;
@@ -526,7 +531,6 @@ section {
     ),
     #0d2031;
   padding: 32px;
-  border-right: 1px solid var(--line);
   min-width: 0;
 }
 .schematic {
@@ -863,9 +867,12 @@ footer {
   .featured {
     grid-template-columns: minmax(0, 1fr);
   }
-  .feature-visual {
+  .featured > :first-child {
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .feature-visual {
     min-height: 0;
   }
 }
